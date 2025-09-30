@@ -1,6 +1,6 @@
 # Micro-Investing Round-Up Platform
 
-Micro-Investing Round-Up is a product concept for a hands-off investing experience that automatically rounds up everyday card purchases and invests the spare change into curated portfolios. The goal of this repository is to document the product vision, architecture, and roadmap for building a consumer app and partner-friendly API.
+Micro-Investing Round-Up is a product concept for a hands-off investing experience that automatically rounds up everyday card purchases and invests the spare change into curated portfolios. The goal of this repository is to document the product vision, architecture, roadmap, **and now provide a functional reference API prototype** that reflects the documented system design.
 
 ## Problem
 
@@ -28,15 +28,52 @@ The platform:
 
 ## Monetization Strategy
 
-1. Subscription tiers (\$3–\$10/month) for advanced automation and analytics.
+1. Subscription tiers ($3–$10/month) for advanced automation and analytics.
 2. Assets-under-management fees (e.g., 0.25%) on invested balances.
 3. Affiliate programs with banks, payment providers, and financial service partners.
 
 ## Repository Structure
 
+- `app/` – FastAPI implementation of the reference round-up API prototype.
 - `docs/product_overview.md` – Market context, personas, and feature set.
 - `docs/system_architecture.md` – Technical architecture, data flows, and security considerations.
 - `docs/roadmap.md` – Phased delivery plan for MVP, premium features, and partner integrations.
+- `tests/` – Automated tests covering the happy-path API flows.
+- `requirements.txt` – Runtime dependencies for the API prototype.
+- `requirements-dev.txt` – Development-only dependencies.
+
+## Running the Prototype API
+
+The reference implementation models the core services described in the architecture document: account linking, round-up processing, portfolio selection, goal tracking, and tax reporting. It uses in-memory storage to keep the prototype lightweight while demonstrating service boundaries.
+
+1. Create and activate a virtual environment (example uses `venv`):
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt -r requirements-dev.txt
+   ```
+
+3. Launch the FastAPI app:
+
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+
+4. Explore the interactive API docs at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+## Running Tests
+
+Execute the automated tests to validate the round-up and investing flow:
+
+```bash
+pytest
+```
 
 ## Next Steps
 
